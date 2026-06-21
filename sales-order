@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Order - Rey Project ERP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: #f1f5f9; }
+    .sidebar { background: #0f172a; width: 240px; min-height: 100vh; position: fixed; left: 0; top: 0; z-index: 50; display: flex; flex-direction: column; }
+    .sidebar-logo { padding: 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #94a3b8; font-size: 13.5px; font-weight: 500; cursor: pointer; transition: all 0.2s; border-radius: 8px; margin: 1px 8px; text-decoration: none; }
+    .nav-item:hover { background: #1e293b; color: #e2e8f0; }
+    .nav-item.active { background: rgba(59,130,246,0.15); color: #60a5fa; border-left: 3px solid #3b82f6; margin-left: 5px; }
+    .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .nav-section { font-size: 10px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.1em; padding: 16px 24px 6px; }
+    .topbar { background: #fff; border-bottom: 1px solid #e2e8f0; height: 60px; display: flex; align-items: center; padding: 0 24px; gap: 16px; position: sticky; top: 0; z-index: 40; }
+    .main-content { margin-left: 240px; }
+    .card { background: #fff; border-radius: 14px; border: 1px solid #e2e8f0; }
+    .status-badge { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 99px; }
+    .badge-produksi { background: #dbeafe; color: #1d4ed8; }
+    .badge-selesai { background: #d1fae5; color: #065f46; }
+    .badge-menunggu { background: #fef3c7; color: #92400e; }
+    .badge-antrian { background: #f3e8ff; color: #6b21a8; }
+    .btn-primary { background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; font-weight: 600; font-size: 13px; padding: 9px 18px; border-radius: 9px; border: none; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 7px; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 15px rgba(59,130,246,0.35); }
+    .input-field { border: 1px solid #e2e8f0; border-radius: 9px; padding: 9px 12px; font-size: 13px; color: #1e293b; width: 100%; transition: all 0.2s; }
+    .input-field:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 100; display: none; align-items: center; justify-content: center; }
+    .modal-overlay.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 18px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; box-shadow: 0 25px 60px rgba(0,0,0,0.2); }
+    tr { transition: background 0.15s; }
+    tbody tr:hover { background: #f8fafc; }
+    @media (max-width: 768px) { .sidebar { transform: translateX(-100%); } .sidebar.open { transform: translateX(0); } .main-content { margin-left: 0; } }
+  </style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: linear-gradient(135deg, #3b82f6, #2563eb);">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+      </div>
+      <div>
+        <div class="text-white font-bold text-sm leading-none">Rey Project</div>
+        <div class="text-slate-500 text-xs mt-0.5">ERP System v1.0</div>
+      </div>
+    </div>
+  </div>
+  <div class="flex-1 py-4 overflow-y-auto">
+    <div class="nav-section">Menu Utama</div>
+    <a href="dashboard.html" class="nav-item"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Dashboard</a>
+    <a href="sales-order.html" class="nav-item active"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>Sales Order</a>
+    <a href="inventory.html" class="nav-item"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>Inventory</a>
+    <a href="finance.html" class="nav-item"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>Finance</a>
+  </div>
+  <div class="p-4 border-t border-white/5">
+    <div class="flex items-center gap-3 p-3 rounded-xl" style="background: rgba(255,255,255,0.04);">
+      <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white" style="background: linear-gradient(135deg, #3b82f6, #6366f1);" id="sidebarAvatar">A</div>
+      <div class="flex-1 min-w-0">
+        <div class="text-white text-xs font-semibold truncate" id="sidebarName">Admin</div>
+        <div class="text-slate-500 text-xs">Administrator</div>
+      </div>
+      <button onclick="logout()" class="text-slate-500 hover:text-red-400 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<div class="main-content">
+  <header class="topbar">
+    <button class="lg:hidden text-slate-500" onclick="document.getElementById('sidebar').classList.toggle('open')">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="flex-1">
+      <div class="text-slate-400 text-xs">Rey Project ERP</div>
+      <div class="text-slate-800 font-bold text-sm">Sales Order</div>
+    </div>
+    <button class="btn-primary" onclick="openModal()">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+      Tambah Order
+    </button>
+  </header>
+
+  <main class="p-6">
+    <div class="mb-6">
+      <h1 class="text-2xl font-extrabold text-slate-800">Sales Order</h1>
+      <p class="text-slate-500 text-sm mt-1">Kelola semua pesanan pelanggan Sablon DTF</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="card p-4 mb-5">
+      <div class="flex flex-wrap gap-3 items-center">
+        <div class="relative flex-1 min-w-48">
+          <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" id="searchInput" placeholder="Cari customer, no order..." class="input-field pl-9" oninput="filterTable()" />
+        </div>
+        <select id="statusFilter" class="input-field w-44" onchange="filterTable()">
+          <option value="">Semua Status</option>
+          <option>Produksi</option>
+          <option>Selesai</option>
+          <option>Menunggu DP</option>
+          <option>Antrian</option>
+        </select>
+        <div class="flex gap-1 text-xs">
+          <span id="totalCount" class="text-slate-500"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+      <div class="card p-4 text-center">
+        <div class="text-xl font-extrabold text-blue-600" id="sumTotal">0</div>
+        <div class="text-xs text-slate-500 mt-1">Total Order</div>
+      </div>
+      <div class="card p-4 text-center">
+        <div class="text-xl font-extrabold text-green-600" id="sumSelesai">0</div>
+        <div class="text-xs text-slate-500 mt-1">Selesai</div>
+      </div>
+      <div class="card p-4 text-center">
+        <div class="text-xl font-extrabold text-amber-600" id="sumProduksi">0</div>
+        <div class="text-xs text-slate-500 mt-1">Produksi</div>
+      </div>
+      <div class="card p-4 text-center">
+        <div class="text-base font-extrabold text-slate-800" id="sumOmzet">Rp 0</div>
+        <div class="text-xs text-slate-500 mt-1">Total Nilai</div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="card overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[700px]">
+          <thead style="background: #f8fafc;">
+            <tr class="border-b border-slate-100">
+              <th class="text-left text-xs font-semibold text-slate-400 py-4 px-5">No Order</th>
+              <th class="text-left text-xs font-semibold text-slate-400 py-4 px-3">Customer</th>
+              <th class="text-left text-xs font-semibold text-slate-400 py-4 px-3">Produk</th>
+              <th class="text-left text-xs font-semibold text-slate-400 py-4 px-3">Qty</th>
+              <th class="text-left text-xs font-semibold text-slate-400 py-4 px-3">Total</th>
+              <th class="text-left text-xs font-semibold text-slate-400 py-4 px-3">Deadline</th>
+              <th class="text-left text-xs font-semibold text-slate-400 py-4 px-3">Status</th>
+              <th class="text-left text-xs font-semibold text-slate-400 py-4 px-3">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="orderTable"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="hidden p-12 text-center">
+        <svg class="w-12 h-12 text-slate-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        <p class="text-slate-400 text-sm">Tidak ada order ditemukan</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal Tambah Order -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="p-6 border-b border-slate-100 flex items-center justify-between">
+      <h3 class="text-base font-bold text-slate-800">Tambah Sales Order Baru</h3>
+      <button onclick="closeModal()" class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center hover:bg-slate-200 transition-colors">
+        <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="p-6 space-y-4">
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-xs font-semibold text-slate-600 block mb-1.5">Nama Customer *</label>
+          <input type="text" id="fCustomer" class="input-field" placeholder="Nama customer" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600 block mb-1.5">No. Kontak</label>
+          <input type="text" id="fPhone" class="input-field" placeholder="08xx-xxxx-xxxx" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-xs font-semibold text-slate-600 block mb-1.5">Produk *</label>
+          <input type="text" id="fProduct" class="input-field" value="Kaos DTF" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600 block mb-1.5">Status</label>
+          <select id="fStatus" class="input-field">
+            <option>Antrian</option>
+            <option>Produksi</option>
+            <option>Menunggu DP</option>
+            <option>Selesai</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-4">
+        <div>
+          <label class="text-xs font-semibold text-slate-600 block mb-1.5">Qty *</label>
+          <input type="number" id="fQty" class="input-field" placeholder="0" oninput="calcTotal()" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600 block mb-1.5">Harga/pcs *</label>
+          <input type="number" id="fPrice" class="input-field" placeholder="0" oninput="calcTotal()" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600 block mb-1.5">Total</label>
+          <input type="text" id="fTotal" class="input-field bg-slate-50" readonly />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-xs font-semibold text-slate-600 block mb-1.5">Warna</label>
+          <input type="text" id="fColor" class="input-field" placeholder="Hitam, Putih, dll" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600 block mb-1.5">Ukuran</label>
+          <select id="fSize" class="input-field">
+            <option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="text-xs font-semibold text-slate-600 block mb-1.5">Deadline</label>
+        <input type="date" id="fDeadline" class="input-field" />
+      </div>
+      <div>
+        <label class="text-xs font-semibold text-slate-600 block mb-1.5">Catatan</label>
+        <textarea id="fNotes" class="input-field" rows="2" placeholder="Catatan tambahan..."></textarea>
+      </div>
+    </div>
+    <div class="p-6 border-t border-slate-100 flex gap-3 justify-end">
+      <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors">Batal</button>
+      <button onclick="saveOrder()" class="btn-primary">Simpan Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-6 right-6 z-[200] translate-y-20 opacity-0 transition-all duration-300" style="transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);">
+  <div class="bg-green-500 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-2">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    <span id="toastMsg">Order berhasil disimpan!</span>
+  </div>
+</div>
+
+<script>
+  if (!sessionStorage.getItem('erp_logged')) window.location.href = 'index.html';
+  const user = JSON.parse(sessionStorage.getItem('erp_user') || '{"name":"Admin"}');
+  document.getElementById('sidebarName').textContent = user.name;
+  document.getElementById('sidebarAvatar').textContent = user.name[0];
+  function logout() { sessionStorage.clear(); window.location.href = 'index.html'; }
+
+  let allOrders = [];
+
+  function rupiah(n) { return 'Rp ' + Number(n).toLocaleString('id-ID'); }
+  function statusBadge(s) {
+    const map = { 'Produksi': 'badge-produksi', 'Selesai': 'badge-selesai', 'Menunggu DP': 'badge-menunggu', 'Antrian': 'badge-antrian' };
+    return `<span class="status-badge ${map[s] || 'badge-antrian'}">${s}</span>`;
+  }
+
+  function renderTable(orders) {
+    const tbody = document.getElementById('orderTable');
+    tbody.innerHTML = '';
+    document.getElementById('emptyState').classList.toggle('hidden', orders.length > 0);
+    document.getElementById('totalCount').textContent = `${orders.length} order`;
+    orders.forEach(o => {
+      const dl = new Date(o.deadline);
+      const today = new Date();
+      const isOverdue = dl < today && o.status !== 'Selesai';
+      tbody.innerHTML += `
+        <tr class="border-b border-slate-50 cursor-pointer" onclick="window.location='detail-order.html?id=${o.id}'">
+          <td class="py-3.5 px-5"><a class="text-blue-600 font-bold text-xs hover:underline">${o.id}</a></td>
+          <td class="py-3.5 px-3">
+            <div class="text-xs font-semibold text-slate-800">${o.customer}</div>
+            <div class="text-xs text-slate-400">${o.contact || '-'}</div>
+          </td>
+          <td class="py-3.5 px-3 text-xs text-slate-600">${o.product}</td>
+          <td class="py-3.5 px-3 text-xs text-slate-700 font-medium">${o.qty} pcs</td>
+          <td class="py-3.5 px-3 text-xs font-bold text-slate-800">${rupiah(o.total)}</td>
+          <td class="py-3.5 px-3 text-xs ${isOverdue ? 'text-red-500 font-semibold' : 'text-slate-600'}">${o.deadline}</td>
+          <td class="py-3.5 px-3">${statusBadge(o.status)}</td>
+          <td class="py-3.5 px-3">
+            <a href="detail-order.html?id=${o.id}" class="text-xs font-semibold text-blue-600 hover:underline mr-2" onclick="event.stopPropagation()">Detail</a>
+          </td>
+        </tr>`;
+    });
+  }
+
+  function filterTable() {
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    const status = document.getElementById('statusFilter').value;
+    const filtered = allOrders.filter(o => {
+      const matchSearch = o.id.toLowerCase().includes(search) || o.customer.toLowerCase().includes(search);
+      const matchStatus = !status || o.status === status;
+      return matchSearch && matchStatus;
+    });
+    renderTable(filtered);
+  }
+
+  function calcTotal() {
+    const qty = Number(document.getElementById('fQty').value) || 0;
+    const price = Number(document.getElementById('fPrice').value) || 0;
+    document.getElementById('fTotal').value = rupiah(qty * price);
+  }
+
+  function openModal() { document.getElementById('modalOverlay').classList.add('open'); }
+  function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+  function saveOrder() {
+    const customer = document.getElementById('fCustomer').value.trim();
+    const qty = Number(document.getElementById('fQty').value);
+    const price = Number(document.getElementById('fPrice').value);
+    if (!customer || !qty || !price) {
+      alert('Isi semua field yang wajib diisi (*)');
+      return;
+    }
+    const newId = 'SO-' + String(allOrders.length + 1).padStart(3, '0');
+    const newOrder = {
+      id: newId, customer,
+      product: document.getElementById('fProduct').value,
+      qty, price, total: qty * price,
+      deadline: document.getElementById('fDeadline').value || new Date().toISOString().split('T')[0],
+      status: document.getElementById('fStatus').value,
+      contact: document.getElementById('fPhone').value,
+      color: document.getElementById('fColor').value,
+      size: document.getElementById('fSize').value,
+      notes: document.getElementById('fNotes').value,
+      dp: 0, sisa: qty * price,
+      createdAt: new Date().toISOString().split('T')[0]
+    };
+    allOrders.unshift(newOrder);
+    updateSummary();
+    filterTable();
+    closeModal();
+    showToast('Order ' + newId + ' berhasil ditambahkan!');
+    // Reset form
+    ['fCustomer','fPhone','fProduct','fQty','fPrice','fTotal','fColor','fDeadline','fNotes'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('fProduct').value = 'Kaos DTF';
+  }
+
+  function updateSummary() {
+    document.getElementById('sumTotal').textContent = allOrders.length;
+    document.getElementById('sumSelesai').textContent = allOrders.filter(o => o.status === 'Selesai').length;
+    document.getElementById('sumProduksi').textContent = allOrders.filter(o => o.status === 'Produksi').length;
+    document.getElementById('sumOmzet').textContent = rupiah(allOrders.reduce((s, o) => s + o.total, 0));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    t.style.transform = 'translateY(0)';
+    t.style.opacity = '1';
+    setTimeout(() => { t.style.transform = 'translateY(80px)'; t.style.opacity = '0'; }, 2500);
+  }
+
+  async function init() {
+    try {
+      const res = await fetch('db.json');
+      const db = await res.json();
+      allOrders = [...db.salesOrders];
+    } catch {
+      allOrders = [];
+    }
+    updateSummary();
+    renderTable(allOrders);
+  }
+
+  init();
+</script>
+</body>
+</html>
