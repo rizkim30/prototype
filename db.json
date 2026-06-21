@@ -1,0 +1,297 @@
+{
+  "company": {
+    "name": "Rey Project",
+    "tagline": "UMKM Sablon DTF",
+    "year": 2024
+  },
+  "user": {
+    "username": "admin",
+    "password": "admin123",
+    "name": "Admin",
+    "role": "Administrator"
+  },
+  "salesOrders": [
+    {
+      "id": "SO-001",
+      "customer": "PT ABC",
+      "product": "Kaos DTF",
+      "qty": 50,
+      "unit": "pcs",
+      "price": 75000,
+      "total": 3750000,
+      "deadline": "2025-06-10",
+      "status": "Produksi",
+      "contact": "Andi",
+      "phone": "0812-3456-7890",
+      "address": "Jl. Merdeka No. 123, Jakarta",
+      "color": "Hitam",
+      "size": "M",
+      "notes": "Desain full color depan belakang",
+      "dp": 2000000,
+      "sisa": 1750000,
+      "createdAt": "2025-05-01"
+    },
+    {
+      "id": "SO-002",
+      "customer": "Budi Santoso",
+      "product": "Kaos DTF",
+      "qty": 10,
+      "unit": "pcs",
+      "price": 80000,
+      "total": 800000,
+      "deadline": "2025-06-12",
+      "status": "Selesai",
+      "contact": "Budi",
+      "phone": "0813-9876-5432",
+      "address": "Jl. Sudirman No. 45, Bandung",
+      "color": "Putih",
+      "size": "L",
+      "notes": "Logo depan saja",
+      "dp": 800000,
+      "sisa": 0,
+      "createdAt": "2025-05-03"
+    },
+    {
+      "id": "SO-003",
+      "customer": "Citra Konveksi",
+      "product": "Kaos DTF",
+      "qty": 30,
+      "unit": "pcs",
+      "price": 70000,
+      "total": 2100000,
+      "deadline": "2025-06-15",
+      "status": "Menunggu DP",
+      "contact": "Citra",
+      "phone": "0821-1111-2222",
+      "address": "Jl. Pemuda No. 7, Surabaya",
+      "color": "Navy",
+      "size": "XL",
+      "notes": "Sablon 3 warna",
+      "dp": 0,
+      "sisa": 2100000,
+      "createdAt": "2025-05-07"
+    },
+    {
+      "id": "SO-004",
+      "customer": "Dewi Collection",
+      "product": "Kaos DTF",
+      "qty": 20,
+      "unit": "pcs",
+      "price": 72000,
+      "total": 1440000,
+      "deadline": "2025-06-18",
+      "status": "Produksi",
+      "contact": "Dewi",
+      "phone": "0856-4444-5555",
+      "address": "Jl. Gatot Subroto No. 12, Yogyakarta",
+      "color": "Merah",
+      "size": "S",
+      "notes": "Desain vintage",
+      "dp": 720000,
+      "sisa": 720000,
+      "createdAt": "2025-05-10"
+    },
+    {
+      "id": "SO-005",
+      "customer": "Event Kampus UI",
+      "product": "Kaos DTF",
+      "qty": 100,
+      "unit": "pcs",
+      "price": 65000,
+      "total": 6500000,
+      "deadline": "2025-06-20",
+      "status": "Antrian",
+      "contact": "Raka",
+      "phone": "0877-7777-8888",
+      "address": "Universitas Indonesia, Depok",
+      "color": "Kuning",
+      "size": "M",
+      "notes": "Untuk acara wisuda 2025",
+      "dp": 3000000,
+      "sisa": 3500000,
+      "createdAt": "2025-05-12"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "INV-001",
+      "name": "Film DTF",
+      "category": "Bahan Baku",
+      "stock": 25,
+      "unit": "m",
+      "minStock": 10,
+      "price": 15000,
+      "supplier": "CV Tristar Nusantara",
+      "lastUpdate": "2025-05-15"
+    },
+    {
+      "id": "INV-002",
+      "name": "Powder DTF",
+      "category": "Bahan Baku",
+      "stock": 2,
+      "unit": "kg",
+      "minStock": 5,
+      "price": 120000,
+      "supplier": "CV Tristar Nusantara",
+      "lastUpdate": "2025-05-15"
+    },
+    {
+      "id": "INV-003",
+      "name": "Tinta Putih",
+      "category": "Bahan Baku",
+      "stock": 3,
+      "unit": "liter",
+      "minStock": 4,
+      "price": 350000,
+      "supplier": "Toko Tinta Jaya",
+      "lastUpdate": "2025-05-14"
+    },
+    {
+      "id": "INV-004",
+      "name": "Kaos Hitam M",
+      "category": "Produk",
+      "stock": 15,
+      "unit": "pcs",
+      "minStock": 20,
+      "price": 35000,
+      "supplier": "Grosir Kaos Bandung",
+      "lastUpdate": "2025-05-13"
+    },
+    {
+      "id": "INV-005",
+      "name": "Kaos Putih L",
+      "category": "Produk",
+      "stock": 40,
+      "unit": "pcs",
+      "minStock": 20,
+      "price": 35000,
+      "supplier": "Grosir Kaos Bandung",
+      "lastUpdate": "2025-05-13"
+    },
+    {
+      "id": "INV-006",
+      "name": "Tinta CMYK Set",
+      "category": "Bahan Baku",
+      "stock": 6,
+      "unit": "liter",
+      "minStock": 4,
+      "price": 280000,
+      "supplier": "Toko Tinta Jaya",
+      "lastUpdate": "2025-05-10"
+    },
+    {
+      "id": "INV-007",
+      "name": "Plastik Packing",
+      "category": "Packaging",
+      "stock": 500,
+      "unit": "pcs",
+      "minStock": 100,
+      "price": 500,
+      "supplier": "Toko Plastik Sejahtera",
+      "lastUpdate": "2025-05-08"
+    }
+  ],
+  "finance": {
+    "summary": {
+      "totalPendapatan": 25000000,
+      "totalPengeluaran": 12500000,
+      "labaKotor": 12500000,
+      "piutang": 7970000
+    },
+    "transactions": [
+      {
+        "id": "TRX-001",
+        "date": "2025-05-01",
+        "type": "Pemasukan",
+        "category": "DP Order",
+        "description": "DP SO-001 - PT ABC",
+        "amount": 2000000,
+        "ref": "SO-001"
+      },
+      {
+        "id": "TRX-002",
+        "date": "2025-05-03",
+        "type": "Pemasukan",
+        "category": "Pelunasan",
+        "description": "Pelunasan SO-002 - Budi Santoso",
+        "amount": 800000,
+        "ref": "SO-002"
+      },
+      {
+        "id": "TRX-003",
+        "date": "2025-05-05",
+        "type": "Pengeluaran",
+        "category": "Bahan Baku",
+        "description": "Beli Film DTF 50m",
+        "amount": 750000,
+        "ref": "PO-001"
+      },
+      {
+        "id": "TRX-004",
+        "date": "2025-05-07",
+        "type": "Pengeluaran",
+        "category": "Operasional",
+        "description": "Bayar listrik bulanan",
+        "amount": 450000,
+        "ref": "-"
+      },
+      {
+        "id": "TRX-005",
+        "date": "2025-05-10",
+        "type": "Pemasukan",
+        "category": "DP Order",
+        "description": "DP SO-004 - Dewi Collection",
+        "amount": 720000,
+        "ref": "SO-004"
+      },
+      {
+        "id": "TRX-006",
+        "date": "2025-05-12",
+        "type": "Pengeluaran",
+        "category": "Bahan Baku",
+        "description": "Beli Powder DTF 3kg",
+        "amount": 360000,
+        "ref": "PO-002"
+      },
+      {
+        "id": "TRX-007",
+        "date": "2025-05-12",
+        "type": "Pemasukan",
+        "category": "DP Order",
+        "description": "DP SO-005 - Event Kampus UI",
+        "amount": 3000000,
+        "ref": "SO-005"
+      },
+      {
+        "id": "TRX-008",
+        "date": "2025-05-14",
+        "type": "Pengeluaran",
+        "category": "Gaji",
+        "description": "Gaji karyawan bulan Mei",
+        "amount": 3500000,
+        "ref": "-"
+      },
+      {
+        "id": "TRX-009",
+        "date": "2025-05-15",
+        "type": "Pengeluaran",
+        "category": "Bahan Baku",
+        "description": "Beli Tinta Putih 2 liter",
+        "amount": 700000,
+        "ref": "PO-003"
+      },
+      {
+        "id": "TRX-010",
+        "date": "2025-05-16",
+        "type": "Pemasukan",
+        "category": "Pelunasan",
+        "description": "Pelunasan SO-001 sisa - PT ABC",
+        "amount": 1750000,
+        "ref": "SO-001"
+      }
+    ],
+    "monthlyRevenue": [8500000, 11000000, 9500000, 14000000, 18000000, 25000000],
+    "monthlyExpense": [4200000, 5500000, 4800000, 7000000, 9500000, 12500000],
+    "months": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun"]
+  }
+}
